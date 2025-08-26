@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRF Synthesizer (Roger Boisjoly Demo)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-4 md:p-8">
+
+    <div id="app" class="w-full max-w-7xl mx-auto">
+        
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold">PRF Synthesizer (Roger Boisjoly Demo)</h1>
+            <p class="text-gray-600 mt-2">This is a pre-populated example to demonstrate the potential of the PRF analysis.</p>
+        </div>
+
+        <!-- Main Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Left Column: Info -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">About This Demo</h2>
+                    <p class="text-gray-700 mb-4">The text in these boxes has been pre-filled with reflections from the perspective of Roger Boisjoly, based on his testimony and later writings on engineering ethics.</p>
+                    <p class="text-gray-700">Notice how his framework is built on a core of professional integrity and the moral obligations that come with technical knowledge. This is the level of detail to aim for in your own work.</p>
+                </div>
+                 <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">Your Task</h2>
+                    <p class="text-gray-700">Read through these reflections and the sample synthesis. Then, read the AI's feedback to see how it identifies themes and asks deeper questions. Use this as a model for your own PRF project.</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Synthesis & Analysis -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">Review of Pre-populated Data</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 h-[400px] overflow-y-auto p-2 bg-gray-50 rounded-lg">
+                        <textarea id="beliefs-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="rules-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="ontology-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="authenticity-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="assembly_history-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                        <textarea id="future_pull-display" class="w-full h-full p-2 border rounded-md bg-white" readonly></textarea>
+                    </div>
+                </div>
+                <div class="card p-6">
+                    <h2 class="text-xl font-bold mb-4">Sample Synthesis</h2>
+                    <textarea id="synthesis-input" class="w-full h-80 p-3 border border-gray-300 rounded-lg" readonly></textarea>
+                    
+                    <div id="ai-analysis-card" class="mt-6">
+                        <h3 class="font-semibold mb-2 text-indigo-700 text-xl">Sample AI Analysis & Feedback</h3>
+                        <div id="ai-analysis-display" class="w-full min-h-[100px] p-3 bg-gray-50 border rounded-lg whitespace-pre-wrap"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const displays = {
+                beliefs: document.getElementById('beliefs-display'),
+                rules: document.getElementById('rules-display'),
+                ontology: document.getElementById('ontology-display'),
+                authenticity: document.getElementById('authenticity-display'),
+                assembly_history: document.getElementById('assembly_history-display'),
+                future_pull: document.getElementById('future_pull-display'),
+                synthesis: document.getElementById('synthesis-input'),
+                ai: document.getElementById('ai-analysis-display'),
+            };
+
+            const demoData = {
+                beliefs: `(General)\nMy core belief is that engineers have a special moral obligation to protect public safety that transcends loyalty to an employer. I believe that technical data should drive engineering decisions, not schedule pressure or political convenience. To ignore data is to abandon the engineering ethic.\n\n(Specific Challenge: The Challenger Launch Decision)\nMy belief was that the data on O-ring performance at low temperatures was unequivocal. The seals were not reliable below 53°F, and the predicted temperature was in the 20s. I believed with certainty that launching under these conditions created an unacceptably high risk of catastrophic failure. This wasn't a guess; it was a conclusion based on rigorous engineering analysis.`,
+                rules: `(General)\nA primary rule I live by is to hold paramount the safety, health, and welfare of the public, as stated in the engineering code of ethics. Another rule is to be intellectually honest, even when it is difficult. You must present the data as it is, not as you wish it were.\n\n(Specific Challenge: The Challenger Launch Decision)\nMy rule during the teleconference was to present the technical evidence clearly and to recommend against the launch. When my managers decided to overrule the engineers and approve the launch, my next rule became to document everything. I knew that a record of our objections would be crucial if the worst were to happen.`,
+                ontology: `(General)\nThe most real things in engineering are the laws of physics and the material properties of the components we design. Corporate profits, launch schedules, and political pressures are powerful social constructs, but they cannot negotiate with thermodynamics. A seal that fails at a certain temperature will fail, regardless of a manager's quarterly goals.\n\n(Specific Challenge: The Challenger Launch Decision)\nFor my managers and NASA officials, the 'real' thing was the launch schedule and the political pressure to fly. For me, the 'real' thing was the physics of the O-rings. Our ontologies were in direct conflict. They saw the risk as a manageable, abstract problem; I saw it as a concrete, physical certainty that would lead to the deaths of seven people.`,
+                authenticity: `(General)\nMy authentic self is an engineer who is defined by his integrity. I feel most authentic when my professional judgment is aligned with my actions. To know of a fatal flaw in a design and to remain silent would be a betrayal of my core identity as an engineer.\n\n(Specific Challenge: The Challenger Launch Decision)\nThe 'mask' I was expected to wear after the launch was approved was that of a loyal corporate soldier who went along with the decision. I could not wear it. The cost of my authenticity—testifying before the Rogers Commission—was the end of my career in aerospace, demotion, and ostracization. But the cost of inauthenticity would have been a lifetime of silent complicity in a preventable tragedy.`,
+                assembly_history: `My assembly history was built over decades as a meticulous mechanical engineer specializing in solid rocket motors. I had a reputation for being a technical authority on seals. This history wasn't just about knowledge; it was about building an identity. I had seen O-ring issues before, documented them, and fought for them to be taken seriously. The Challenger decision wasn't an isolated event; it was the culmination of a long history of organizational pressures slowly eroding engineering standards.`,
+                future_pull: `My 'future pull' was initially the successful and safe operation of the Space Shuttle. After the disaster, my future pull transformed. It became a mission to ensure that future generations of engineers would understand the ethical obligations that come with technical knowledge. My legacy is not in the rockets I designed, but in the ethics lectures I gave. I wanted to create a future where no engineer would have to go through what I went through.`,
+                synthesis: `My Personal Reality Framework is built on the ontological conviction that the laws of physics are more real than corporate or political pressures. This belief, forged in my 'assembly history' as a meticulous engineer, created an unbreakable rule: to prioritize public safety above all else. This framework defines my authenticity; I am an engineer, and an engineer's primary duty is to the truth, as revealed by data.\n\nThis created an inevitable conflict during the Challenger decision. The organization's reality was based on schedules and budgets; my reality was based on material science. To be authentic, I had to challenge the organizational narrative, first internally and then publicly. After the disaster, my 'future pull' shifted from a technical goal to a moral one: to dedicate my life to teaching engineering ethics. My synthesis is that technical expertise without a moral compass is not just useless, but dangerous. My life's work is a testament to the fact that the most important component in any engineering system is the integrity of the engineer.`,
+                ai: `Thank you for these profound and deeply principled reflections. Your framework demonstrates an extraordinary commitment to ethical responsibility, maintained at great personal cost.\n\n**Key Themes:**\n1.  **The Primacy of Physical Law:** A core theme is your ontological insistence that the laws of physics are more real and more important than social or economic pressures. This is the bedrock of your engineering ethic.\n2.  **Expertise as a Moral Obligation:** You consistently frame your technical knowledge not as a value-neutral skill, but as the source of a profound moral duty to protect the public. For you, knowing about a risk creates an inescapable obligation to act on that knowledge.\n3.  **Authenticity as Professional Integrity:** Your authenticity is completely intertwined with your professional identity. You define your "true self" as an engineer who is bound by the rules of data and evidence, and you see any deviation from that as a betrayal of self.\n\n**Potential Tensions:**\n- Your framework is built on an absolute commitment to technical truth. How do you navigate the reality that in large, complex organizations, decisions are almost never purely technical, but are always a negotiation between technical, financial, and political factors? Is it possible to maintain your integrity while also being an effective agent of change within such a system?\n\n**A Question for Deeper Synthesis:**\n- Your life story transformed from one of a technical expert to one of a moral advocate. What can your synthesis teach us about the responsibility of educational systems to prepare future engineers not just for technical challenges, but for the inevitable ethical and organizational pressures they will face in their careers?`
+            };
+
+            Object.keys(displays).forEach(key => {
+                if (demoData[key]) {
+                    displays[key].value = demoData[key];
+                    displays[key].textContent = demoData[key];
+                }
+            });
+        });
+    </script>
+</body>
+</html>
