@@ -15,35 +15,45 @@
             border-radius: 1rem;
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
+        .btn {
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background-color: #4f46e5;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #4338ca;
+        }
     </style>
 </head>
 <body class="bg-gray-100 text-gray-800 p-4 md:p-8">
 
     <div id="app" class="w-full max-w-7xl mx-auto">
         
-        <!-- Header -->
         <div class="text-center mb-8">
             <h1 class="text-4xl font-bold">PRF Synthesizer (Roger Boisjoly Demo)</h1>
             <p class="text-gray-600 mt-2">This is a pre-populated example to demonstrate the potential of the PRF analysis.</p>
         </div>
 
-        <!-- Main Workspace -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
-            <!-- Left Column: Info -->
             <div class="lg:col-span-1 space-y-6">
                 <div class="card p-6">
                     <h2 class="text-xl font-bold mb-4">About This Demo</h2>
-                    <p class="text-gray-700 mb-4">The text in these boxes has been pre-filled with reflections from the perspective of Roger Boisjoly, based on his testimony and later writings on engineering ethics.</p>
-                    <p class="text-gray-700">Notice how his framework is built on a core of professional integrity and the moral obligations that come with technical knowledge. This is the level of detail to aim for in your own work.</p>
+                    <p class="text-gray-700 mb-4">The text in these boxes has been pre-filled with reflections from the perspective of Roger Boisjoly, based on his testimony and writings about the Challenger disaster.</p>
+                    <p class="text-gray-700">Read through the reflections, and then use the button below to load this data into the main Synthesizer app for analysis.</p>
+                    <button id="load-demo-btn" class="btn btn-primary w-full mt-4 py-3 rounded-lg font-semibold">Load this Demo into Synthesizer</button>
                 </div>
                  <div class="card p-6">
                     <h2 class="text-xl font-bold mb-4">Your Task</h2>
-                    <p class="text-gray-700">Read through these reflections and the sample synthesis. Then, read the AI's feedback to see how it identifies themes and asks deeper questions. Use this as a model for your own PRF project.</p>
+                    <p class="text-gray-700">After loading the data, open the main PRF Synthesizer. You can then use the "Guided Synthesis" feature to have a conversation with the AI tutor about this example, providing a model for your own analysis.</p>
                 </div>
             </div>
 
-            <!-- Right Column: Synthesis & Analysis -->
             <div class="lg:col-span-2 space-y-6">
                 <div class="card p-6">
                     <h2 class="text-xl font-bold mb-4">Review of Pre-populated Data</h2>
@@ -60,7 +70,7 @@
                     <h2 class="text-xl font-bold mb-4">Sample Synthesis</h2>
                     <textarea id="synthesis-input" class="w-full h-80 p-3 border border-gray-300 rounded-lg" readonly></textarea>
                     
-                    <div id="ai-analysis-card" class="mt-6">
+                    <div class="mt-6">
                         <h3 class="font-semibold mb-2 text-indigo-700 text-xl">Sample AI Analysis & Feedback</h3>
                         <div id="ai-analysis-display" class="w-full min-h-[100px] p-3 bg-gray-50 border rounded-lg whitespace-pre-wrap"></div>
                     </div>
@@ -83,20 +93,53 @@
             };
 
             const demoData = {
-                beliefs: `(General)\nMy core belief is that engineers have a special moral obligation to protect public safety that transcends loyalty to an employer. I believe that technical data should drive engineering decisions, not schedule pressure or political convenience. To ignore data is to abandon the engineering ethic.\n\n(Specific Challenge: The Challenger Launch Decision)\nMy belief was that the data on O-ring performance at low temperatures was unequivocal. The seals were not reliable below 53°F, and the predicted temperature was in the 20s. I believed with certainty that launching under these conditions created an unacceptably high risk of catastrophic failure. This wasn't a guess; it was a conclusion based on rigorous engineering analysis.`,
-                rules: `(General)\nA primary rule I live by is to hold paramount the safety, health, and welfare of the public, as stated in the engineering code of ethics. Another rule is to be intellectually honest, even when it is difficult. You must present the data as it is, not as you wish it were.\n\n(Specific Challenge: The Challenger Launch Decision)\nMy rule during the teleconference was to present the technical evidence clearly and to recommend against the launch. When my managers decided to overrule the engineers and approve the launch, my next rule became to document everything. I knew that a record of our objections would be crucial if the worst were to happen.`,
-                ontology: `(General)\nThe most real things in engineering are the laws of physics and the material properties of the components we design. Corporate profits, launch schedules, and political pressures are powerful social constructs, but they cannot negotiate with thermodynamics. A seal that fails at a certain temperature will fail, regardless of a manager's quarterly goals.\n\n(Specific Challenge: The Challenger Launch Decision)\nFor my managers and NASA officials, the 'real' thing was the launch schedule and the political pressure to fly. For me, the 'real' thing was the physics of the O-rings. Our ontologies were in direct conflict. They saw the risk as a manageable, abstract problem; I saw it as a concrete, physical certainty that would lead to the deaths of seven people.`,
-                authenticity: `(General)\nMy authentic self is an engineer who is defined by his integrity. I feel most authentic when my professional judgment is aligned with my actions. To know of a fatal flaw in a design and to remain silent would be a betrayal of my core identity as an engineer.\n\n(Specific Challenge: The Challenger Launch Decision)\nThe 'mask' I was expected to wear after the launch was approved was that of a loyal corporate soldier who went along with the decision. I could not wear it. The cost of my authenticity—testifying before the Rogers Commission—was the end of my career in aerospace, demotion, and ostracization. But the cost of inauthenticity would have been a lifetime of silent complicity in a preventable tragedy.`,
-                assembly_history: `My assembly history was built over decades as a meticulous mechanical engineer specializing in solid rocket motors. I had a reputation for being a technical authority on seals. This history wasn't just about knowledge; it was about building an identity. I had seen O-ring issues before, documented them, and fought for them to be taken seriously. The Challenger decision wasn't an isolated event; it was the culmination of a long history of organizational pressures slowly eroding engineering standards.`,
-                future_pull: `My 'future pull' was initially the successful and safe operation of the Space Shuttle. After the disaster, my future pull transformed. It became a mission to ensure that future generations of engineers would understand the ethical obligations that come with technical knowledge. My legacy is not in the rockets I designed, but in the ethics lectures I gave. I wanted to create a future where no engineer would have to go through what I went through.`,
-                synthesis: `My Personal Reality Framework is built on the ontological conviction that the laws of physics are more real than corporate or political pressures. This belief, forged in my 'assembly history' as a meticulous engineer, created an unbreakable rule: to prioritize public safety above all else. This framework defines my authenticity; I am an engineer, and an engineer's primary duty is to the truth, as revealed by data.\n\nThis created an inevitable conflict during the Challenger decision. The organization's reality was based on schedules and budgets; my reality was based on material science. To be authentic, I had to challenge the organizational narrative, first internally and then publicly. After the disaster, my 'future pull' shifted from a technical goal to a moral one: to dedicate my life to teaching engineering ethics. My synthesis is that technical expertise without a moral compass is not just useless, but dangerous. My life's work is a testament to the fact that the most important component in any engineering system is the integrity of the engineer.`,
-                ai: `Thank you for these profound and deeply principled reflections. Your framework demonstrates an extraordinary commitment to ethical responsibility, maintained at great personal cost.\n\n**Key Themes:**\n1.  **The Primacy of Physical Law:** A core theme is your ontological insistence that the laws of physics are more real and more important than social or economic pressures. This is the bedrock of your engineering ethic.\n2.  **Expertise as a Moral Obligation:** You consistently frame your technical knowledge not as a value-neutral skill, but as the source of a profound moral duty to protect the public. For you, knowing about a risk creates an inescapable obligation to act on that knowledge.\n3.  **Authenticity as Professional Integrity:** Your authenticity is completely intertwined with your professional identity. You define your "true self" as an engineer who is bound by the rules of data and evidence, and you see any deviation from that as a betrayal of self.\n\n**Potential Tensions:**\n- Your framework is built on an absolute commitment to technical truth. How do you navigate the reality that in large, complex organizations, decisions are almost never purely technical, but are always a negotiation between technical, financial, and political factors? Is it possible to maintain your integrity while also being an effective agent of change within such a system?\n\n**A Question for Deeper Synthesis:**\n- Your life story transformed from one of a technical expert to one of a moral advocate. What can your synthesis teach us about the responsibility of educational systems to prepare future engineers not just for technical challenges, but for the inevitable ethical and organizational pressures they will face in their careers?`
+                beliefs: `My most fundamental belief is that engineers have a professional and moral obligation to prioritize public safety above all else. I believe that technical data, not managerial pressure or launch schedules, must be the sole basis for engineering decisions when human lives are at stake. I also believe that an engineer's loyalty to the truth of their data must be greater than their loyalty to their employer. This is the core of the engineering ethic.`,
+                rules: `My primary rule was to "hold paramount the safety, health, and welfare of the public," as stated in the engineering code of ethics. This rule required me to present all data, even when it was unwelcome. Another rule was to never approve a launch if the conditions were outside the established parameters of experience and testing. The predicted cold temperature for the Challenger launch was far below any previous launch, making it an unacceptable and unquantified risk.`,
+                ontology: `My ontology was that of an engineer: reality is governed by physical laws that are unforgiving. What was 'real' to me was the data showing how O-rings lost their resiliency at low temperatures. The 'reality' of managerial opinions or schedule pressures was secondary to the physical reality of the hardware. The Challenger disaster was, in my view, the inevitable result of an organization choosing to believe in a reality that suited its needs rather than the one described by its own technical data.`,
+                authenticity: `Authenticity for me meant being true to my role as an engineer. It would have been a profound betrayal of my identity to remain silent when I knew there was a critical safety risk. My authentic self was the one who presented the data, who argued against the launch, and who later testified truthfully about what had happened. To protect my career by compromising my professional integrity would have been an inauthentic act that I could not have lived with. The personal cost was immense, but it was the price of maintaining my authenticity.`,
+                assembly_history: `My assembly history was built over decades as a specialist in solid rocket motors. I had deep, hands-on experience with the hardware and had seen the data from previous flights that showed O-ring erosion, especially in cold weather. This long history of meticulous work was the key event that formed my perspective. It wasn't an abstract ethical dilemma for me; it was a concrete engineering problem with a predictable, catastrophic outcome. My identity as an expert was not something I could set aside when it became inconvenient for my managers.`,
+                future_pull: `Initially, my 'future pull' was simply to be a good, respected engineer. But after the disaster, it transformed. My new 'future pull' became a vision of an engineering profession with a stronger ethical backbone, where future engineers would be better equipped to resist organizational pressure. This vision guided the last part of my life, compelling me to dedicate myself to traveling and speaking about ethics. I wanted to create a future where no engineer would have to go through what I went through, and where a preventable disaster like Challenger would never happen again.`,
+                synthesis: `My framework is built on the unwavering belief that an engineer's primary duty is to the physical truth of their data and to the safety of the public. This ontological commitment to an unforgiving physical reality directly informs my primary rule: to never compromise on safety, regardless of managerial or political pressure. My personal authenticity was defined by my adherence to this engineering ethic, even when it meant the end of my career.\n\nMy assembly history as a technical expert gave me the knowledge to see the disaster coming, and this knowledge created an inescapable moral obligation. The 'future pull' of a more ethically robust engineering profession gave purpose to the immense personal suffering that followed my decision to speak out. My synthesis is this: professional expertise is not a neutral tool; it is a moral responsibility. When you are the one who understands the risk, you are the one who must speak. The cost of silence is measured in human lives, while the cost of speaking is measured in a career. For an authentic engineer, there is no choice.`,
+                ai: `Thank you for these incredibly principled and courageous reflections. Your framework demonstrates a profound commitment to professional ethics and public safety.\n\n**Key Themes:**\n1.  **The Primacy of Technical Truth:** A central theme is your unwavering belief that objective, data-driven reality must take precedence over organizational pressures, schedules, or politics, especially when lives are at stake.\n2.  **Professional Identity as a Moral Compass:** You define your identity not as an employee, but as an engineer. This professional identity comes with a specific code of ethics that provided the clear, unwavering moral guidance you needed in a high-pressure situation.\n3.  **Transformation Through Trauma:** Your life narrative shows a powerful transformation. The traumatic event of the disaster and its aftermath did not break you; instead, it forged a new purpose for your life, turning you from an expert engineer into a dedicated ethics advocate.\n\n**Potential Tensions:**\n- You operated within a hierarchical corporate and governmental structure that demanded loyalty and adherence to the chain of command. How did you navigate the direct conflict between your professional duty as an engineer (to protect the public) and your duty as an employee (to obey management)?\n\n**A Question for Deeper Synthesis:**\n- Your story is a powerful example of individual courage. However, the Challenger disaster was ultimately a systems failure. Based on your experience, what are the most critical changes an organization can make to its culture to ensure that technical experts are heard and that safety is truly prioritized, so that such a tragedy doesn't rely solely on the willingness of one or two individuals to risk their careers?`
             };
 
+            const loadDemoBtn = document.getElementById('load-demo-btn');
+            const DATA_KEYS = {
+                beliefs: 'prf_beliefs_data',
+                rules: 'prf_rules_data',
+                ontology: 'prf_ontology_data',
+                authenticity: 'prf_authenticity_data',
+                assembly_history: 'prf_assembly_history_data',
+                future_pull: 'prf_future_pull_data'
+            };
+
+            function showMessage(message, type = 'success') {
+                const toast = document.createElement('div');
+                toast.textContent = message;
+                let bgColor = type === 'success' ? 'bg-green-600' : 'bg-red-600';
+                toast.className = `fixed top-5 left-1/2 -translate-x-1/2 ${bgColor} text-white px-6 py-3 rounded-lg shadow-lg transition-opacity duration-300`;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.style.opacity = '0', 2700);
+                setTimeout(() => toast.remove(), 3000);
+            }
+            
+            // Populate the display boxes on page load
             Object.keys(displays).forEach(key => {
                 if (demoData[key]) {
                     displays[key].value = demoData[key];
                     displays[key].textContent = demoData[key];
+                }
+            });
+
+            loadDemoBtn.addEventListener('click', () => {
+                try {
+                    Object.keys(DATA_KEYS).forEach(key => {
+                        localStorage.setItem(DATA_KEYS[key], demoData[key]);
+                    });
+                    showMessage('Demo data has been successfully saved to your browser. You can now load it in the main PRF Synthesizer app.');
+                } catch (e) {
+                    console.error("Error saving to localStorage:", e);
+                    showMessage('Could not save demo data. Your browser may be in private mode or have storage disabled.', 'error');
                 }
             });
         });
